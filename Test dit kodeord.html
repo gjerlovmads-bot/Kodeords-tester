@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <title>Kodeordstester</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input[type="password"] {
+            padding: 10px;
+            font-size: 16px;
+            width: 250px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        #strength {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test dit kodeord</h1>
+    <p>Indtast dit kodeord for at se, hvor stærkt det er:</p>
+    <input type="password" id="password" placeholder="Skriv kodeord her">
+    <button onclick="testPassword()">Test</button>
+
+    <div id="strength"></div>
+
+    <script>
+        function testPassword() {
+            const password = document.getElementById('password').value;
+            let strength = 0;
+
+            // Tjek længde
+            if (password.length >= 12) strength++;
+
+            // Tjek store bogstaver
+            if (/[A-Z]/.test(password)) strength++;
+
+            // Tjek tal
+            if (/\d/.test(password)) strength++;
+
+            // Tjek specialtegn
+            if (/[\W_]/.test(password)) strength++;
+
+            // Vis feedback
+            const strengthDiv = document.getElementById('strength');
+            if (strength <= 1) {
+                strengthDiv.textContent = "Svagt kodeord 🔴";
+                strengthDiv.style.color = "red";
+            } else if (strength === 2 || strength === 3) {
+                strengthDiv.textContent = "Middel kodeord 🟠";
+                strengthDiv.style.color = "orange";
+            } else {
+                strengthDiv.textContent = "Stærkt kodeord 🟢";
+                strengthDiv.style.color = "green";
+            }
+        }
+    </script>
+</body>
+</html>
